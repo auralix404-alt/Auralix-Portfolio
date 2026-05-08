@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AuraliX — Premium Digital Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Syne:wght@400;600;800&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --gold: #D4A017;
+    --blue: #3A8FD9;
+    --gold-light: #F5C842;
+    --blue-light: #6BB8F5;
+    --bg: #070707;
+    --bg2: #0e0e0e;
+    --bg3: #141414;
+    --text: #e8e8e8;
+    --muted: #555;
+    --border: rgba(212,160,23,0.15);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* Grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.4;
+  }
+
+  /* Gradient text */
+  .grad { background: linear-gradient(135deg, var(--gold) 0%, var(--blue) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.4rem 4rem;
+    backdrop-filter: blur(20px);
+    background: rgba(7,7,7,0.85);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 12px;
+  }
+
+  .nav-logo svg { width: 36px; height: 36px; }
+
+  .nav-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 300;
+    letter-spacing: 4px;
+    background: linear-gradient(90deg, var(--gold), var(--blue));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+
+  .nav-links { display: flex; gap: 2.5rem; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none;
+    font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 8rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 20% 50%, rgba(212,160,23,0.06) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 50% at 80% 50%, rgba(58,143,217,0.06) 0%, transparent 70%);
+  }
+
+  .hero-tag {
+    font-size: 0.7rem; letter-spacing: 5px; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 2rem;
+    border: 1px solid var(--border);
+    padding: 0.5rem 1.5rem; border-radius: 100px;
+    display: inline-block;
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 9vw, 8rem);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -1px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    background: linear-gradient(135deg, var(--gold), var(--blue));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: 0.85rem; letter-spacing: 3px; color: var(--muted);
+    text-transform: uppercase; margin-bottom: 3.5rem; max-width: 500px;
+  }
+
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+
+  .btn-primary {
+    padding: 0.9rem 2.5rem;
+    background: linear-gradient(135deg, var(--gold), var(--blue));
+    color: #000; font-weight: 600; font-size: 0.75rem; letter-spacing: 2px;
+    text-transform: uppercase; border: none; border-radius: 4px;
+    cursor: pointer; transition: opacity 0.3s, transform 0.3s;
+    text-decoration: none;
+  }
+  .btn-primary:hover { opacity: 0.85; transform: translateY(-2px); }
+
+  .btn-outline {
+    padding: 0.9rem 2.5rem;
+    background: transparent;
+    color: var(--text); font-weight: 400; font-size: 0.75rem; letter-spacing: 2px;
+    text-transform: uppercase;
+    border: 1px solid rgba(255,255,255,0.15); border-radius: 4px;
+    cursor: pointer; transition: border-color 0.3s, transform 0.3s;
+    text-decoration: none;
+  }
+  .btn-outline:hover { border-color: var(--gold); transform: translateY(-2px); }
+
+  /* LOGO SVG in hero */
+  .hero-logo-wrap {
+    margin-bottom: 2.5rem;
+    animation: floatY 4s ease-in-out infinite;
+  }
+  @keyframes floatY {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  /* STATS BAR */
+  .stats {
+    display: flex; justify-content: center; gap: 0; flex-wrap: wrap;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--bg2);
+  }
+  .stat {
+    flex: 1; min-width: 160px;
+    padding: 2rem 1rem; text-align: center;
+    border-right: 1px solid var(--border);
+  }
+  .stat:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem; font-weight: 300;
+    background: linear-gradient(135deg, var(--gold), var(--blue));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    display: block;
+  }
+  .stat-label { font-size: 0.65rem; letter-spacing: 3px; color: var(--muted); text-transform: uppercase; margin-top: 0.3rem; }
+
+  /* SECTIONS */
+  section { padding: 7rem 4rem; max-width: 1200px; margin: 0 auto; }
+
+  .section-tag {
+    font-size: 0.65rem; letter-spacing: 5px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1rem; display: block;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    font-weight: 300; line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+
+  .section-sub { color: var(--muted); font-size: 0.9rem; line-height: 1.8; max-width: 520px; }
+
+  /* SERVICES */
+  .services-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1px; background: var(--border);
+    border: 1px solid var(--border);
+    margin-top: 4rem;
+  }
+
+  .service-card {
+    background: var(--bg2);
+    padding: 3rem 2.5rem;
+    position: relative; overflow: hidden;
+    transition: background 0.3s;
+  }
+  .service-card:hover { background: var(--bg3); }
+
+  .service-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--blue));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.4s;
+  }
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem; font-weight: 300;
+    color: rgba(212,160,23,0.12);
+    position: absolute; top: 1.5rem; right: 2rem;
+    line-height: 1;
+  }
+
+  .service-icon { font-size: 1.8rem; margin-bottom: 1.5rem; }
+
+  .service-title {
+    font-size: 1.1rem; font-weight: 600; letter-spacing: 1px;
+    margin-bottom: 0.8rem;
+  }
+
+  .service-desc { color: var(--muted); font-size: 0.85rem; line-height: 1.8; }
+
+  .service-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+  .tag {
+    font-size: 0.6rem; letter-spacing: 2px; text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    border: 1px solid var(--border); color: var(--muted);
+    border-radius: 2px;
+  }
+
+  /* WORK */
+  .work-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 2rem; margin-top: 4rem;
+  }
+
+  .work-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px; overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s;
+    cursor: pointer;
+  }
+  .work-card:hover { transform: translateY(-6px); border-color: rgba(212,160,23,0.4); }
+
+  .work-thumb {
+    height: 200px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem;
+    position: relative; overflow: hidden;
+  }
+  .work-thumb-1 { background: linear-gradient(135deg, #0a0a0a, #111827); }
+  .work-thumb-2 { background: linear-gradient(135deg, #0a0a0a, #0f1a0f); }
+  .work-thumb-3 { background: linear-gradient(135deg, #0a0a0a, #1a0f0a); }
+
+  .work-thumb-label {
+    position: absolute; bottom: 1rem; left: 1rem;
+    font-size: 0.6rem; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--muted);
+    background: rgba(0,0,0,0.6); padding: 0.3rem 0.8rem; border-radius: 2px;
+  }
+
+  .work-info { padding: 1.5rem 2rem; }
+  .work-title { font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .work-desc { color: var(--muted); font-size: 0.8rem; line-height: 1.7; }
+  .work-link {
+    display: inline-block; margin-top: 1rem;
+    font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold); text-decoration: none;
+    border-bottom: 1px solid rgba(212,160,23,0.3);
+    padding-bottom: 2px; transition: border-color 0.3s;
+  }
+  .work-link:hover { border-color: var(--gold); }
+
+  /* BLOG */
+  .blog-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem; margin-top: 4rem;
+  }
+
+  .blog-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    border-radius: 6px;
+    transition: transform 0.3s, border-color 0.3s;
+    cursor: pointer;
+  }
+  .blog-card:hover { transform: translateY(-4px); border-color: rgba(58,143,217,0.4); }
+
+  .blog-cat {
+    font-size: 0.6rem; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--blue); margin-bottom: 1rem; display: block;
+  }
+  .blog-title { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 400; margin-bottom: 0.8rem; line-height: 1.3; }
+  .blog-excerpt { color: var(--muted); font-size: 0.8rem; line-height: 1.8; }
+  .blog-meta { margin-top: 1.5rem; font-size: 0.65rem; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; }
+
+  /* CONTACT */
+  .contact-wrap {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 6rem; align-items: center;
+    margin-top: 4rem;
+  }
+
+  .contact-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 300; margin-bottom: 1rem;
+  }
+  .contact-info p { color: var(--muted); font-size: 0.85rem; line-height: 1.9; }
+
+  .contact-items { margin-top: 2rem; display: flex; flex-direction: column; gap: 1rem; }
+  .contact-item {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1rem 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-size: 0.8rem; color: var(--muted);
+    transition: border-color 0.3s;
+  }
+  .contact-item:hover { border-color: var(--gold); }
+  .contact-item-icon { font-size: 1.2rem; }
+
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+
+  .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+  .form-group label { font-size: 0.65rem; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); }
+  .form-group input, .form-group textarea {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 0.9rem 1.2rem;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.85rem;
+    border-radius: 4px;
+    outline: none;
+    transition: border-color 0.3s;
+    resize: none;
+  }
+  .form-group input:focus, .form-group textarea:focus { border-color: var(--gold); }
+  .form-group textarea { height: 120px; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 3rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+    background: var(--bg2);
+  }
+
+  .footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; font-weight: 300; letter-spacing: 4px;
+    background: linear-gradient(90deg, var(--gold), var(--blue));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+
+  .footer-copy { font-size: 0.65rem; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; }
+
+  /* DIVIDER */
+  .divider {
+    width: 100%; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), var(--blue), transparent);
+    opacity: 0.3;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero > * { animation: fadeUp 0.8s ease both; }
+  .hero > *:nth-child(1) { animation-delay: 0.1s; }
+  .hero > *:nth-child(2) { animation-delay: 0.2s; }
+  .hero > *:nth-child(3) { animation-delay: 0.3s; }
+  .hero > *:nth-child(4) { animation-delay: 0.4s; }
+  .hero > *:nth-child(5) { animation-delay: 0.5s; }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .contact-wrap { grid-template-columns: 1fr; gap: 3rem; }
+    footer { padding: 2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="ng" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#D4A017"/>
+          <stop offset="100%" stop-color="#3A8FD9"/>
+        </linearGradient>
+      </defs>
+      <polygon points="40,6 74,44 40,68 6,44" fill="none" stroke="url(#ng)" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="40" cy="30" r="10" fill="none" stroke="url(#ng)" stroke-width="2.5"/>
+      <path d="M 24,58 Q 24,42 40,36 Q 56,42 56,58" fill="none" stroke="url(#ng)" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+    <span class="nav-brand">AuraliX</span>
+  </div>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#work">Work</a>
+    <a href="#blog">Writing</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+
+  <div class="hero-logo-wrap">
+    <svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="hg" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#D4A017"/>
+          <stop offset="100%" stop-color="#3A8FD9"/>
+        </linearGradient>
+      </defs>
+      <polygon points="50,6 94,52 50,88 6,52" fill="none" stroke="url(#hg)" stroke-width="5" stroke-linejoin="round"/>
+      <circle cx="50" cy="37" r="14" fill="none" stroke="url(#hg)" stroke-width="3"/>
+      <path d="M 28,72 Q 28,52 50,44 Q 72,52 72,72" fill="none" stroke="url(#hg)" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <span class="hero-tag">Digital Studio · Kerala, India</span>
+
+  <h1>Building <em>digital</em><br/>experiences that<br/>matter</h1>
+
+  <p class="hero-sub">Web Development · App Creation · Creative Writing</p>
+
+  <div class="hero-btns">
+    <a href="#work" class="btn-primary">View My Work</a>
+    <a href="https://www.instagram.com/_aural1x_?igsh=M2QxcHc2Ympodndo" target="_blank" class="btn-outline">Let's Talk 📸</a>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat">
+    <span class="stat-num">24h</span>
+    <span class="stat-label">Delivery Time</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num">3+</span>
+    <span class="stat-label">Services Offered</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num">100%</span>
+    <span class="stat-label">Satisfaction Focus</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num">∞</span>
+    <span class="stat-label">Creative Ideas</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <span class="section-tag">What I Do</span>
+  <h2 class="section-title">Premium services,<br/><em style="font-family:'Cormorant Garamond',serif;font-style:italic;">delivered fast</em></h2>
+  <p class="section-sub">I build modern digital products from scratch — websites, apps, and compelling content — all under one roof.</p>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="service-num">01</span>
+      <div class="service-icon">🌐</div>
+      <div class="service-title">Web Development</div>
+      <p class="service-desc">Fast, modern websites built in as little as 24 hours. Clean code, responsive design, and stunning visuals that convert visitors into clients.</p>
+      <div class="service-tags">
+        <span class="tag">HTML/CSS</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">React</span>
+        <span class="tag">Landing Pages</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <span class="service-num">02</span>
+      <div class="service-icon">📱</div>
+      <div class="service-title">App Development</div>
+      <p class="service-desc">Mobile and web applications built with precision. From concept to working product, I handle the full build so you can focus on your vision.</p>
+      <div class="service-tags">
+        <span class="tag">Web Apps</span>
+        <span class="tag">Mobile UI</span>
+        <span class="tag">Dashboards</span>
+        <span class="tag">Tools</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <span class="service-num">03</span>
+      <div class="service-icon">✍️</div>
+      <div class="service-title">Creative Writing</div>
+      <p class="service-desc">Mysterious, atmospheric blog posts and articles that keep readers hooked. SEO-aware content with a distinctive voice that stands out.</p>
+      <div class="service-tags">
+        <span class="tag">Blog Posts</span>
+        <span class="tag">Articles</span>
+        <span class="tag">Copywriting</span>
+        <span class="tag">SEO</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- WORK -->
+<section id="work">
+  <span class="section-tag">Portfolio</span>
+  <h2 class="section-title">Selected<br/><em style="font-family:'Cormorant Garamond',serif;font-style:italic;">work</em></h2>
+  <p class="section-sub">A glimpse of what I can build. Every project is crafted with attention to detail and a premium finish.</p>
+
+  <div class="work-grid">
+    <div class="work-card">
+      <div class="work-thumb work-thumb-1">
+        🌐
+        <span class="work-thumb-label">Web Development</span>
+      </div>
+      <div class="work-info">
+        <div class="work-title">Business Landing Page</div>
+        <p class="work-desc">A sleek, conversion-focused landing page built in under 24 hours. Mobile-first, fast-loading, and beautifully designed.</p>
+        <a href="#contact" class="work-link">Get Something Similar →</a>
+      </div>
+    </div>
+    <div class="work-card">
+      <div class="work-thumb work-thumb-2">
+        📱
+        <span class="work-thumb-label">App Development</span>
+      </div>
+      <div class="work-info">
+        <div class="work-title">Custom Web Application</div>
+        <p class="work-desc">Interactive web app with clean UI, smooth user experience, and full functionality delivered on time.</p>
+        <a href="#contact" class="work-link">Start Your Project →</a>
+      </div>
+    </div>
+    <div class="work-card">
+      <div class="work-thumb work-thumb-3">
+        ✍️
+        <span class="work-thumb-label">Creative Writing</span>
+      </div>
+      <div class="work-info">
+        <div class="work-title">The Mysterious Blog</div>
+        <p class="work-desc">Atmospheric, engaging articles that pull readers in and keep them reading till the end. A unique voice in a crowded space.</p>
+        <a href="#blog" class="work-link">Read Samples →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- BLOG -->
+<section id="blog">
+  <span class="section-tag">Writing</span>
+  <h2 class="section-title">From the<br/><em style="font-family:'Cormorant Garamond',serif;font-style:italic;">notebook</em></h2>
+  <p class="section-sub">Words crafted with intention. Dark themes, curious ideas, and stories that linger.</p>
+
+  <div class="blog-grid">
+    <div class="blog-card">
+      <span class="blog-cat">Mystery · Tech</span>
+      <div class="blog-title">The Algorithm That Knew Too Much</div>
+      <p class="blog-excerpt">What happens when the code begins to understand more than its creator intended? A deep dive into the uncanny valley of machine intelligence.</p>
+      <div class="blog-meta">Sample Article · 5 min read</div>
+    </div>
+    <div class="blog-card">
+      <span class="blog-cat">Philosophy · Digital</span>
+      <div class="blog-title">Building Things in the Dark</div>
+      <p class="blog-excerpt">There's a certain kind of developer who works best at 2am, when the world is quiet and the screen is the only light. This is their story.</p>
+      <div class="blog-meta">Sample Article · 4 min read</div>
+    </div>
+    <div class="blog-card">
+      <span class="blog-cat">Business · Growth</span>
+      <div class="blog-title">Zero to Client: The First Sale</div>
+      <p class="blog-excerpt">Nobody tells you how hard the first sale is. But once it happens, everything changes. A raw, honest account of starting from nothing.</p>
+      <div class="blog-meta">Sample Article · 6 min read</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <span class="section-tag">Get In Touch</span>
+  <h2 class="section-title">Let's build<br/><em style="font-family:'Cormorant Garamond',serif;font-style:italic;">something great</em></h2>
+
+  <div class="contact-wrap">
+    <div class="contact-info">
+      <h3>Ready to start your project?</h3>
+      <p>Whether you need a website in 24 hours, a custom app, or compelling content — I'm here and ready. Fast delivery, premium quality, fair pricing.</p>
+      <div class="contact-items">
+        <div class="contact-item">
+          <span class="contact-item-icon">📍</span>
+          Kerala, India
+        </div>
+        <div class="contact-item">
+          <span class="contact-item-icon">⚡</span>
+          24-hour delivery available
+        </div>
+        <div class="contact-item">
+          <span class="contact-item-icon">🌍</span>
+          Working with clients worldwide
+        </div>
+        <a href="https://www.instagram.com/_aural1x_?igsh=M2QxcHc2Ympodndo" target="_blank" class="contact-item" style="text-decoration:none;background:linear-gradient(135deg,rgba(212,160,23,0.08),rgba(58,143,217,0.08));border-color:rgba(212,160,23,0.35);color:var(--gold);">
+          <span class="contact-item-icon">📸</span>
+          DM me on Instagram · @_aural1x_
+        </a>
+        <a href="mailto:auralix404@gmail.com" class="contact-item" style="text-decoration:none;background:linear-gradient(135deg,rgba(58,143,217,0.08),rgba(212,160,23,0.08));border-color:rgba(58,143,217,0.35);color:var(--blue);">
+          <span class="contact-item-icon">✉️</span>
+          auralix404@gmail.com
+        </a>
+      </div>
+    </div>
+
+    <form class="contact-form" onsubmit="handleSubmit(event)">
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" id="fname" placeholder="John Doe" required/>
+      </div>
+      <div class="form-group">
+        <label>Your Email Address</label>
+        <input type="email" id="femail" placeholder="john@example.com" required/>
+      </div>
+      <div class="form-group">
+        <label>What do you need?</label>
+        <textarea id="fmsg" placeholder="Tell me about your project..." required></textarea>
+      </div>
+      <button type="submit" class="btn-primary" style="border:none;cursor:pointer;">Send Message →</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-brand">AuraliX</div>
+    <div class="footer-copy" style="margin-top:0.5rem;">Premium Digital Studio · Kerala, India</div>
+  </div>
+  <div class="footer-copy">© 2026 AuraliX · All rights reserved</div>
+  <a href="https://www.instagram.com/_aural1x_?igsh=M2QxcHc2Ympodndo" target="_blank" style="font-size:0.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(212,160,23,0.3);padding-bottom:2px;">📸 Instagram</a>
+</footer>
+
+<script>
+function handleSubmit(e) {
+  e.preventDefault();
+  const name = document.getElementById('fname').value;
+  const email = document.getElementById('femail').value;
+  const msg = document.getElementById('fmsg').value;
+
+  const subject = encodeURIComponent('New Project Inquiry from ' + name);
+  const body = encodeURIComponent(
+    'Name: ' + name + '\n' +
+    'Email: ' + email + '\n\n' +
+    'Message:\n' + msg
+  );
+
+  window.location.href = 'mailto:auralix404@gmail.com?subject=' + subject + '&body=' + body;
+
+  const btn = e.target.querySelector('button');
+  btn.textContent = '✓ Opening Email...';
+  btn.style.background = 'linear-gradient(135deg, #2d6a2d, #1a4a1a)';
+  btn.style.color = '#7fff7f';
+  setTimeout(() => {
+    btn.textContent = 'Send Message →';
+    btn.style.background = '';
+    btn.style.color = '';
+  }, 3000);
+}
+</script>
+</body>
+</html>
